@@ -1,0 +1,7 @@
+# LF everywhere: templates are copied as-is into new sites.
+* text=auto eol=lf
+*.sh text eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
