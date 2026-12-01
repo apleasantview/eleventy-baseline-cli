@@ -2,3 +2,7 @@
 .vagrant/
 node_modules/
 temp/
+
+!lib/
+!packages/*
+!scripts/
