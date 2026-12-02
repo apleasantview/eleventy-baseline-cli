@@ -1,0 +1,13 @@
+{
+  "name": "eleventy-baseline-cli",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "bump": "bash scripts/release-bump.sh",
+    "check": "bash scripts/check-templates.sh"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@apleasantview/eleventy-baseline",
+  "version": "0.1.0",
+  "description": "The command line for Eleventy Baseline",
+  "type": "module",
+  "bin": {
+    "eleventy-baseline": "bin.js"
+  },
+  "exports": {
+    "./bin": "./bin.js",
+    "./create": "./commands/create.js"
+  },
+  "files": [
+    "bin.js",
+    "commands",
+    "templates/minimal",
+    "templates/quickstart"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apleasantview/eleventy-baseline-cli.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://www.eleventy-baseline.dev/",
+  "bugs": {
+    "url": "https://github.com/apleasantview/eleventy-baseline-cli/issues"
+  },
+  "author": "Cristovao Verstraeten",
+  "keywords": [
+    "eleventy",
+    "baseline",
+    "eleventy-baseline",
+    "cli"
+  ]
+}
