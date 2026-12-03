@@ -1,8 +1,8 @@
 import baseline, { config as baselineConfig } from '@apleasantview/eleventy-plugin-baseline';
 
 const settings = {
-	title: 'My Site',
-	url: process.env.BASELINE_URL || 'http://localhost:8080/',
+	title: 'My Baseline Site',
+	url: process.env.BASELINE_URL || (process.env.ELEVENTY_RUN_MODE === 'serve' ? 'http://localhost:8080/' : undefined),
 	defaultLanguage: 'en',
 
 	head: {
