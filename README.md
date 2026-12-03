@@ -43,15 +43,24 @@ npm start
 | Template | What you get |
 | --- | --- |
 | `quickstart` | One page and a layout, as in the [quickstart docs](https://www.eleventy-baseline.dev/docs/introduction/quickstart/). |
+| `simple` | Pages, posts, a layout and a stylesheet, as in the [tutorial](https://www.eleventy-baseline.dev/docs/tutorial/simple-baseline-site/). |
+| `multilingual` | Pages in English and Dutch, with a language switcher. |
 | `minimal` | One HTML page, no layout. For trying Baseline out or reporting a bug. |
 
 ## What it does
 
 - Copies the template into the folder.
 - Sets the package name from the folder name, in lowercase with spaces as dashes.
+- Dates the sample post with today's date, in the `simple` template.
 - Prints the next steps.
 
-It does not run `npm install` and does not set up git. The folder must be new or empty, unless you pass `--force`.
+It does not run `npm install` and does not set up git. The folder must be new or empty, unless you pass `--force`. A folder with only `.git` in it counts as empty, so you can run `git init` first.
+
+To create the site in the folder you are in:
+
+```bash
+npm create eleventy-baseline .
+```
 
 ## Requirements
 
