@@ -13,8 +13,7 @@
   "files": [
     "bin.js",
     "commands",
-    "templates/minimal",
-    "templates/quickstart"
+    "templates"
   ],
   "engines": {
     "node": ">=22"

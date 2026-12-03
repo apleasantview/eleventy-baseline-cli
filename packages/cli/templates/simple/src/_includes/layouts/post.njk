@@ -1,0 +1,9 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+{%- set published = _pageContext.page.datePublished %}
+{%- if published -%}
+<p><time datetime="{{ published }}">{{ published }}</time></p>
+{%- endif %}
+{{ content | safe }}
+{%- endblock %}

@@ -1,0 +1,19 @@
+{
+  "name": "multilingual-baseline-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm-run-all clean dev",
+    "dev": "cross-env ELEVENTY_ENV=development eleventy --serve",
+    "build": "npm-run-all clean build:eleventy",
+    "build:eleventy": "cross-env ELEVENTY_ENV=production eleventy",
+    "clean": "rimraf dist/"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@apleasantview/eleventy-plugin-baseline": "0.1.0-next.50",
+    "cross-env": "^10.1.0",
+    "npm-run-all": "^4.1.5",
+    "rimraf": "^6.1.3"
+  }
+}

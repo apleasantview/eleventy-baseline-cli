@@ -23,6 +23,10 @@ const run = (file, ...args) => {
 };
 const cli = (...args) => run(bin, ...args);
 const read = (...path) => readFileSync(join(dir, ...path), 'utf8');
+const today = () => {
+	const now = new Date();
+	return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+};
 
 test('no command prints the help', () => {
 	const { status, out } = cli();
@@ -64,10 +68,18 @@ test('-t works too, and the default folder is the same for every template', () =
 	assert.ok(existsSync(join(dir, 'simple-baseline-site', 'src', 'index.html')));
 });
 
+test('--template multilingual gives a home page per language and no posts', () => {
+	const { status } = cli('create', 'site', '-t', 'multilingual');
+	assert.equal(status, 0);
+	assert.ok(existsSync(join(dir, 'site', 'src', 'content', 'en', 'index.md')));
+	assert.ok(existsSync(join(dir, 'site', 'src', 'content', 'nl', 'index.md')));
+	assert.equal(existsSync(join(dir, 'site', 'src', 'content', 'en', 'posts')), false);
+});
+
 test('an unknown template is refused', () => {
-	const { status, out } = cli('create', 'site', '-t', 'multilingual');
+	const { status, out } = cli('create', 'site', '-t', 'nope');
 	assert.equal(status, 1);
-	assert.match(out, /There is no template called multilingual\. Pick one of: quickstart, minimal/);
+	assert.match(out, /There is no template called nope\. Pick one of: quickstart, simple, multilingual, minimal/);
 	assert.deepEqual(readdirSync(dir), []);
 });
 
@@ -128,6 +140,23 @@ test('-f into a folder with only new files lists nothing', () => {
 	const { status, out } = cli('create', 'site', '-f');
 	assert.equal(status, 0);
 	assert.doesNotMatch(out, /Overwritten/);
+});
+
+test('the sample post is dated today', () => {
+	const { status } = cli('create', 'site', '-t', 'simple');
+	assert.equal(status, 0);
+	const posts = readdirSync(join(dir, 'site', 'src', 'content', 'posts'));
+	assert.ok(posts.includes(`${today()}-hello-world.md`));
+	assert.equal(posts.some((file) => file.includes('YYYY-MM-DD')), false);
+});
+
+test('--force lists the sample post by its dated name', () => {
+	mkdirSync(join(dir, 'site', 'src', 'content', 'posts'), { recursive: true });
+	writeFileSync(join(dir, 'site', 'src', 'content', 'posts', `${today()}-hello-world.md`), 'mine');
+	const { status, out } = cli('create', 'site', '-t', 'simple', '--force');
+	assert.equal(status, 0);
+	assert.match(out, new RegExp(`${today()}-hello-world\\.md`));
+	assert.doesNotMatch(out, /YYYY-MM-DD/);
 });
 
 test('an empty folder is fine', () => {

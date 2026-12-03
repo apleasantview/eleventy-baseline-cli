@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ lang or settings.defaultLanguage }}">
+	<baseline-head></baseline-head>
+	<body>
+		<header>
+			<a href="{{ '/' if page.isDefaultLang else '/' ~ page.lang ~ '/' }}">{{ _pageContext.site.title }}</a>
+			<p>{{ _pageContext.site.tagline }}</p>
+
+			{%- set variants = page | translationsFor %}
+			{%- if variants.length > 1 %}
+			<nav aria-label="{{ 'nav.language' | t }}">
+				<ul>
+					{%- for v in variants %}
+					<li><a href="{{ v.url }}" hreflang="{{ v.lang }}" lang="{{ v.lang }}"{% if v.lang == page.lang %} aria-current="page"{% endif %}>{{ v.label }}</a></li>
+					{%- endfor %}
+				</ul>
+			</nav>
+			{%- endif %}
+		</header>
+
+		<main id="main">
+			<h1>{{ title }}</h1>
+			{% block content %}{{ content | safe }}{% endblock %}
+		</main>
+
+		<footer>
+			<p>{{ 'footer.builtWith' | t }} <a href="https://www.eleventy-baseline.dev/">Eleventy Baseline</a>.</p>
+		</footer>
+	</body>
+</html>

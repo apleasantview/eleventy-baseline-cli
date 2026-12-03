@@ -8,7 +8,9 @@ import { parseArgs } from 'node:util';
 
 const TEMPLATES = {
 	quickstart: 'one page and a layout, as in the quickstart docs',
-	minimal: 'one HTML page, no layout: for trying Baseline out or reporting a bug'
+	simple: 'pages, posts, a layout and a stylesheet, as in the tutorial',
+	multilingual: 'pages in English and Dutch, with a language switcher',
+	minimal:'one HTML page, no layout: for trying Baseline out or reporting a bug'
 };
 const DEFAULT_TEMPLATE = 'quickstart';
 const DEFAULT_FOLDER = 'simple-baseline-site';
@@ -29,7 +31,7 @@ Options:
 
 Templates:
 ${Object.entries(TEMPLATES)
-	.map(([name, about]) => `  ${name.padEnd(12)}${about}`)
+	.map(([name, about]) => `  ${name.padEnd(14)}${about}`)
 	.join('\n')}
 
 Example:
@@ -74,16 +76,30 @@ export function create(argv) {
 		stop(`${folder} is not empty. Pick a new folder name, or pass --force to write into it.`);
 	}
 
+	// Today's local date as YYYY-MM-DD, for the sample post.
+	const now = new Date();
+	const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+		.map((n) => String(n).padStart(2, '0'))
+		.join('-');
+
 	// With --force, note which existing files the template is about to overwrite.
 	const source = new URL(`../templates/${template}/`, import.meta.url);
-	const overwritten = readdirSync(source, { recursive: true })
-		.map((file) => (file === 'gitignore' ? '.gitignore' : file))
+	const files = readdirSync(source, { recursive: true });
+	const overwritten = files
+		.map((file) => (file === 'gitignore' ? '.gitignore' : file).replace('YYYY-MM-DD', today))
 		.filter((file) => existsSync(join(target, file)) && statSync(join(target, file)).isFile());
 
 	cpSync(source, target, { recursive: true });
 
 	// npm drops .gitignore from published packages, so the templates ship it without the dot.
 	renameSync(join(target, 'gitignore'), join(target, '.gitignore'));
+
+	// The sample post ships as YYYY-MM-DD-hello-world.md, so it is dated the day the site is made.
+	for (const file of files) {
+		if (basename(file).includes('YYYY-MM-DD')) {
+			renameSync(join(target, file), join(target, file.replace('YYYY-MM-DD', today)));
+		}
+	}
 
 	const pkgPath = join(target, 'package.json');
 	const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
