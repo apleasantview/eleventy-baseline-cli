@@ -109,11 +109,12 @@ export function create(argv) {
 
 	if (overwritten.length) console.log(`\nOverwritten in ${folder}:\n${overwritten.map((file) => `  ${file}`).join('\n')}`);
 
+	// No cd line when the site was created in the current folder.
+	const cd = target === process.cwd() ? '' : `  cd ${folder}\n`;
 	console.log(`
 Created ${folder} from the ${template} template.
 
-  cd ${folder}
-  npm install
+${cd}  npm install
   npm start
 `);
 }

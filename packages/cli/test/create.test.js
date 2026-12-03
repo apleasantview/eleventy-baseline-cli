@@ -51,6 +51,7 @@ test('without options, it creates simple-baseline-site from quickstart', () => {
 	const { status, out } = cli('create');
 	assert.equal(status, 0);
 	assert.match(out, /from the quickstart template/);
+	assert.match(out, /cd simple-baseline-site\n/);
 	assert.equal(JSON.parse(read('simple-baseline-site', 'package.json')).name, 'simple-baseline-site');
 	assert.ok(existsSync(join(dir, 'simple-baseline-site', 'src', 'index.md')));
 });
@@ -157,6 +158,13 @@ test('--force lists the sample post by its dated name', () => {
 	assert.equal(status, 0);
 	assert.match(out, new RegExp(`${today()}-hello-world\\.md`));
 	assert.doesNotMatch(out, /YYYY-MM-DD/);
+});
+
+test('in the current folder, the next steps have no cd line', () => {
+	const { status, out } = cli('create', '.');
+	assert.equal(status, 0);
+	assert.doesNotMatch(out, /cd /);
+	assert.match(out, /\n {2}npm install\n {2}npm start/);
 });
 
 test('an empty folder is fine', () => {
