@@ -72,7 +72,9 @@ export function create(argv) {
 
 	const folder = parsed.positionals[0] ?? DEFAULT_FOLDER;
 	const target = resolve(folder);
-	if (existsSync(target) && readdirSync(target).length > 0 && !parsed.values.force) {
+	// A folder with only .git in it counts as empty.
+	const existing = existsSync(target) ? readdirSync(target).filter((name) => name !== '.git') : [];
+	if (existing.length > 0 && !parsed.values.force) {
 		stop(`${folder} is not empty. Pick a new folder name, or pass --force to write into it.`);
 	}
 

@@ -167,6 +167,13 @@ test('in the current folder, the next steps have no cd line', () => {
 	assert.match(out, /\n {2}npm install\n {2}npm start/);
 });
 
+test('a folder with only .git in it counts as empty', () => {
+	mkdirSync(join(dir, 'site', '.git'), { recursive: true });
+	const { status } = cli('create', 'site');
+	assert.equal(status, 0);
+	assert.ok(existsSync(join(dir, 'site', 'package.json')));
+});
+
 test('an empty folder is fine', () => {
 	mkdirSync(join(dir, 'site'));
 	const { status } = cli('create', 'site');
