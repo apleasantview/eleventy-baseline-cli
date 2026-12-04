@@ -8,6 +8,8 @@
   "scripts": {
     "test": "node --test",
     "bump": "bash scripts/release-bump.sh",
-    "check": "bash scripts/check-templates.sh"
+    "check": "bash scripts/check-templates.sh",
+    "version:set": "bash scripts/release-version.sh",
+    "version:check": "npm pkg get version --workspaces"
   }
 }
