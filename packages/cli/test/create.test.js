@@ -72,8 +72,8 @@ test('-t works too, and the default folder is the same for every template', () =
 test('--template multilingual gives a home page per language and no posts', () => {
 	const { status } = cli('create', 'site', '-t', 'multilingual');
 	assert.equal(status, 0);
-	assert.ok(existsSync(join(dir, 'site', 'src', 'content', 'en', 'index.md')));
-	assert.ok(existsSync(join(dir, 'site', 'src', 'content', 'nl', 'index.md')));
+	assert.ok(existsSync(join(dir, 'site', 'src', 'content', 'en', 'pages', 'index.md')));
+	assert.ok(existsSync(join(dir, 'site', 'src', 'content', 'nl', 'pages', 'index.md')));
 	assert.equal(existsSync(join(dir, 'site', 'src', 'content', 'en', 'posts')), false);
 });
 
