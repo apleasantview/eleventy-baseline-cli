@@ -1,6 +1,6 @@
 {
   "name": "eleventy-baseline",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The command line for Eleventy Baseline: npx eleventy-baseline",
   "type": "module",
   "bin": {
@@ -10,7 +10,7 @@
     "index.js"
   ],
   "dependencies": {
-    "@apleasantview/eleventy-baseline": "0.1.0"
+    "@apleasantview/eleventy-baseline": "0.2.0"
   },
   "engines": {
     "node": ">=22"
