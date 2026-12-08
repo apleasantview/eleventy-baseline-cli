@@ -1,6 +1,6 @@
 {
   "name": "@apleasantview/eleventy-baseline",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The command line for Eleventy Baseline",
   "type": "module",
   "bin": {

@@ -1,6 +1,6 @@
 {
   "name": "create-eleventy-baseline",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Create a new site with Eleventy Baseline: npm create eleventy-baseline",
   "type": "module",
   "bin": {
@@ -10,7 +10,7 @@
     "index.js"
   ],
   "dependencies": {
-    "@apleasantview/eleventy-baseline": "0.2.0"
+    "@apleasantview/eleventy-baseline": "0.2.1"
   },
   "engines": {
     "node": ">=22"
